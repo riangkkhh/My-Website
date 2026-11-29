@@ -128,9 +128,9 @@ html[dir=ltr] .cl{background:linear-gradient(90deg,var(--cc),transparent)}
 .dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:1.4rem;margin-top:1.8rem}
 .dc{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:1.4rem;overflow:hidden;background:var(--panel);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:border-color .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
 .dc:hover{border-color:var(--cc);transform:translateY(-6px)}
-.di{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--ph)}
-.di img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.dc:hover .di img{transform:scale(1.08)}
+.di{position:relative;overflow:hidden;background:var(--ph);min-height:170px;display:flex;align-items:center;justify-content:center;padding:.9rem}
+.di img{position:static;width:auto;max-width:100%;height:auto;max-height:400px;object-fit:contain;border-radius:.9rem;box-shadow:0 8px 28px -10px rgba(0,0,0,.55);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.dc:hover .di img{transform:scale(1.04)}
 .db{display:flex;flex-direction:column;gap:.6rem;padding:1.2rem 1.3rem 1.4rem;flex:1}
 .db h3{margin:0;font-size:1.25rem;line-height:1.25}
 .db p{margin:0;color:var(--steel);line-height:1.7;font-size:.98rem;flex:1}
