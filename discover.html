@@ -135,6 +135,11 @@ html[dir=ltr] .cl{background:linear-gradient(90deg,var(--cc),transparent)}
 .db h3{margin:0;font-size:1.25rem;line-height:1.25}
 .db p{margin:0;color:var(--steel);line-height:1.7;font-size:.98rem;flex:1}
 .db .go{align-self:flex-start;margin-top:.6rem;padding:.6rem 1.5rem;font-size:.95rem}
+.sb{position:relative;z-index:1;padding:0 6vw;margin-top:-1vh}
+.sb input{display:block;width:100%;max-width:640px;height:54px;margin-inline:auto;padding:0 1.6rem;border-radius:3rem;border:1px solid var(--line);background:var(--panel);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ice);font:500 1.05rem 'Heebo',sans-serif;transition:border-color .3s}
+.sb input:focus{outline:none;border-color:var(--ember)}
+.sb input::placeholder{color:var(--steel)}
+.dc.hide,.cat.hide{display:none}
 </style>
 </head>
 <body>
@@ -154,6 +159,7 @@ html[dir=ltr] .cl{background:linear-gradient(90deg,var(--cc),transparent)}
 <h1 id="name" aria-label="DISCOVER">DISCOVER</h1>
 <p class="sub" data-i="sub"></p>
 </section>
+<div class="sb"><input id="q" type="search" autocomplete="off"></div>
 <section class="dcw" id="cats"></section>
 </main>
 <footer>
@@ -166,8 +172,8 @@ html[dir=ltr] .cl{background:linear-gradient(90deg,var(--cc),transparent)}
 <button class="fxb" id="fxb" type="button" aria-label="Effects"><svg viewBox="0 0 24 24"><path d="M3.5 20.5 14 10"/><path d="M17 3l1.3 3L21.5 7.3l-3.2 1.3L17 11.6l-1.3-3L12.5 7.3l3.2-1.3z" fill="currentColor"/><path d="M5.5 5v3M4 6.5h3M19 15v3M17.5 16.5h3"/></svg></button>
 <script>
 const T={
-he:{to:'למעבר',adm:'מנהל',proj:'הפרויקטים',none:'אין עדיין פוסטים.',home:'בית',c1:'לבלוג ה-AI',c2:'לגלות עוד...',fx:'אפקטים',f1:'שבירה',f2:'היפוך',f3:'לא להיבהל',sub:'אתרים ותוספי כרום.',cta:'דברו איתי',go:'כניסה לפרויקט',soon:'קישור בקרוב',btn:'EN'},
-en:{to:'Open',adm:'Admin',proj:'PROJECTS',none:'No posts yet.',home:'Home',c1:'To the AI blog',c2:'Discover more...',fx:'EFFECTS',f1:'Shatter',f2:'Flip',f3:"Don't panic",sub:'Websites and Chrome extensions.',cta:'Talk to me',go:'Open project',soon:'Link coming soon',btn:'עב'}
+he:{to:'למעבר',adm:'מנהל',proj:'הפרויקטים',none:'אין עדיין פוסטים.',home:'בית',c1:'לבלוג ה-AI',c2:'לגלות עוד...',fx:'אפקטים',f1:'שבירה',f2:'היפוך',f3:'לא להיבהל',sub:'אתרים ותוספי כרום.',cta:'דברו איתי',go:'כניסה לפרויקט',soon:'קישור בקרוב',btn:'EN',dl:'הורדה',ph:'חיפוש...'},
+en:{to:'Open',adm:'Admin',proj:'PROJECTS',none:'No posts yet.',home:'Home',c1:'To the AI blog',c2:'Discover more...',fx:'EFFECTS',f1:'Shatter',f2:'Flip',f3:"Don't panic",sub:'Websites and Chrome extensions.',cta:'Talk to me',go:'Open project',soon:'Link coming soon',btn:'עב',dl:'Download',ph:'Search...'}
 };
 const cats=[
 {hue:18,name:{he:'אתרים',en:'Websites'},cards:[
@@ -176,6 +182,10 @@ const cats=[
 {title:'SUMMIT',desc:'עורך PDF מתקדם עם עוזר AI לעריכת המסמכים.',img:'1/3.png',url:'https://riangkkhh.github.io/CodeForge/SUMMIT.html'},
 {title:'סדרת דופליקטים.',desc:'אתר תוכן, חידונים , תמונות , ורטונים - שיתופי מהקוראים הנלהבים.',img:'1/4.png',url:'https://riangkkhh.github.io/Duplicates-Series/'},
 {title:'חדר בריחה אונליין.',desc:'חדר בריחה אונליין מלא, בנושא סדרת דופליקטים "אין צורך לקרוא את הספרים". מתח , אקשן, וכיף.',img:'1/6.png',url:'https://riangkkhh.github.io/Duplicate-Escape-Room/'}
+]},
+{hue:140,name:{he:'אפליקציות',en:'Apps'},cards:[
+{title:'שם האפליקציה',desc:'תיאור קצר של האפליקציה.',img:'',apk:'APK/app1.apk'},
+{title:'אפליקציה שנייה',desc:'תיאור קצר.',img:'',apk:'APK/app2.apk'}
 ]},
 {hue:195,name:{he:'תוספי כרום',en:'Chrome Extensions'},cards:[
 {title:'All Si',desc:'All Si – תוסף כרום שמרכז Claude, ChatGPT, Gemini ו-NightCafe במקום אחד.+ כפתור סיכום דף בכל דף אינטרנט, ועוד מלא אפשרויות.',img:'1/5.png',url:'https://bina.top/assets/uploads/files/1794571558312-21fd1329-cbed-401e-96fe-fa071a1d6e16-all-si.zip'},
@@ -260,8 +270,9 @@ c.fillText(p.c,p.x,p.y)}}
 
 function render(){
 const el=document.getElementById('cats');
-el.innerHTML=cats.map(c=>`<div class="cat rv${seen?' in':''}" style="--cc:hsl(${c.hue},90%,62%);--cg:hsla(${c.hue},90%,60%,.28)"><div class="ch"><span class="cm"><svg viewBox="0 0 48 48" aria-hidden="true">${arches}</svg></span><h2 class="cn">${esc(c.name[lang])}</h2><span class="cl"></span><span class="cdot"></span></div><div class="dg">${c.cards.map(k=>{const h=[...k.title].reduce((a,x)=>a+x.charCodeAt(0),0)*7%360;return`<article class="dc"><div class="di" style="--ph:radial-gradient(circle at 30% 30%,hsl(${h},85%,60%),hsl(${(h+40)%360},70%,22%) 72%)">${k.img?`<img src="${esc(k.img)}" alt="" loading="lazy" onerror="this.remove()">`:''}</div><div class="db"><h3>${esc(k.title)}</h3><p>${esc(k.desc)}</p><a class="go" href="${esc(k.url)}" target="_blank" rel="noopener">${T[lang].to}</a></div></article>`}).join('')}</div></div>`).join('');
+el.innerHTML=cats.map(c=>`<div class="cat rv${seen?' in':''}" style="--cc:hsl(${c.hue},90%,62%);--cg:hsla(${c.hue},90%,60%,.28)"><div class="ch"><span class="cm"><svg viewBox="0 0 48 48" aria-hidden="true">${arches}</svg></span><h2 class="cn">${esc(c.name[lang])}</h2><span class="cl"></span><span class="cdot"></span></div><div class="dg">${c.cards.map(k=>{const h=[...k.title].reduce((a,x)=>a+x.charCodeAt(0),0)*7%360;return`<article class="dc"><div class="di" style="--ph:radial-gradient(circle at 30% 30%,hsl(${h},85%,60%),hsl(${(h+40)%360},70%,22%) 72%)">${k.img?`<img src="${esc(k.img)}" alt="" loading="lazy" onerror="this.remove()">`:''}</div><div class="db"><h3>${esc(k.title)}</h3><p>${esc(k.desc)}</p>${k.apk?`<a class="go" href="${esc(k.apk)}" download>${T[lang].dl}</a>`:`<a class="go" href="${esc(k.url)}" target="_blank" rel="noopener">${T[lang].to}</a>`}</div></article>`}).join('')}</div></div>`).join('');
 document.querySelectorAll('.rv:not(.in)').forEach(x=>io.observe(x));
+filt();
 }
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#"]');if(a)e.preventDefault()});
 
@@ -269,10 +280,19 @@ const abcs={he:'אבגדהוזחטיכלמנסעפצקרשת',en:'abcdefghijklmn
 function scramble(el){const fin=el.dataset.f=el.textContent;const set=abcs[lang];let n=0;clearInterval(el._i);el._i=setInterval(()=>{el.textContent=[...fin].map((c,k)=>c===' '||c===':'||k<n?c:set[Math.random()*set.length|0]).join('');n+=.5;if(n>fin.length){el.textContent=fin;clearInterval(el._i)}},28)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen=true;const h=e.target.querySelector('[data-s]');if(h)scramble(h);io.unobserve(e.target)}}),{threshold:.02});
 
+function filt(){
+const q=document.getElementById('q').value.trim().toLowerCase();
+document.querySelectorAll('.cat').forEach(c=>{
+let any=false;
+c.querySelectorAll('.dc').forEach(d=>{const m=!q||d.textContent.toLowerCase().includes(q);d.classList.toggle('hide',!m);if(m)any=true});
+c.classList.toggle('hide',!any)})}
+document.getElementById('q').addEventListener('input',filt);
+
 function setLang(l){
 lang=l;ls.set('mb-lang',l);
 const d=document.documentElement;d.lang=l;d.dir=l==='he'?'rtl':'ltr';
 document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T[l][e.dataset.i]);
+document.getElementById('q').placeholder=T[l].ph;
 document.getElementById('lg').textContent=T[l].btn;
 render()}
 
